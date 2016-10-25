@@ -30,17 +30,13 @@ Observable collections are deserialized using the more standard implementation:
 - `ObservableMap` is deserialized as `FXCollections.observableHashMap()`
 - `ObservableSet` is deserialized as `FXCollections.observableSet()` (internally uses a `HashSet`)
 
-#### Implementation override
+If need be, you may override these implementations by [registering your own adapters](https://github.com/joffrey-bion/fx-gson/wiki/Customize-FX-Gson#observable-collections-implementation-override).
 
-If you use a different implementation for your observable collections of a particular type (say, ObservableList), then, in order for FX Gson to use your own implementation, you need to register your own `Serializer` or `TypeAdapter` to this GsonBuilder:
+### Null handling
 
-    GsonBuilder builder = FxGson.coreBuilder().registerTypeAdapter(ObservableList.class, new MyCollectionTypeAdapter());
+`Gson` doesn't call TypeAdapters if it does not encounter the corresponding field value in the serialized JSON. In order to properly deserialize null values into properties, the `serializeNulls()` configuration is also applied on the core `GsonBuilder`. This is because non-null properties containing a null value would otherwise be deserialized as null properties which makes the serialization asymmetric.
 
-Note that this will affect all `ObservableList`s. If you only want to override the implementation of the observable collection contained in a particular class `MyClass`, then you need to [specify your own `Serializer` or `TypeAdapter`](https://github.com/google/gson/blob/master/UserGuide.md#custom-serialization-and-deserialization) for that class instead of the collection class itself:
-
-    GsonBuilder builder = FxGson.coreBuilder().registerTypeAdapter(MyClass.class, new MyClassTypeAdapter());
-
-Where `MyClassTypeAdapter` handles the deserialization of the field of the collection class you want.
+If you don't care about symmetry or if you're just interested in serialization (and never deserialize), then you may avoid this by manually [creating your `GsonBuilder` and registering FX Gson type adapters](https://github.com/joffrey-bion/fx-gson/wiki/Customize-FX-Gson#i-dont-need-all-that). 
 
 ## Full builder
 
