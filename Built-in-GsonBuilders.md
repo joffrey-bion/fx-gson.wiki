@@ -30,6 +30,8 @@ Observable collections are deserialized using the more standard implementation:
 - `ObservableMap` is deserialized as `FXCollections.observableHashMap()`
 - `ObservableSet` is deserialized as `FXCollections.observableSet()` (internally uses a `HashSet`)
 
+#### Implementation override
+
 If you use a different implementation for your observable collections of a particular type (say, ObservableList), then, in order for FX Gson to use your own implementation, you need to register your own `Serializer` or `TypeAdapter` to this GsonBuilder:
 
     GsonBuilder builder = FxGson.coreBuilder().registerTypeAdapter(ObservableList.class, new MyCollectionTypeAdapter());
