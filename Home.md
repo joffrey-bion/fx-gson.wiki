@@ -5,7 +5,7 @@ Welcome to the fx-gson wiki!
 In JavaFX, POJOs usually contain `Property` objects instead of primitives. When serialized with Gson, we don't want to
 see the internals of such `Property` objects in the produced JSON, but rather the actual value held by the property.
 
-For instance, if I have a class like this:
+For instance, suppose the `Person` class is defined like this:
 
     public class Person {
         private final StringProperty firstName;
@@ -55,3 +55,5 @@ Here is how it is serialized:
         </td>
     </tr>
 </table>
+
+This produces a more human-readable output, and make manual modifications of the JSON easier.
