@@ -49,5 +49,5 @@ This GsonBuilder is pre-setup with the same factory as the core builder, plus an
 
 Examples:
 - `Color.RED` is serialized as `#ff0000ff`
-- The standard Arial font in 12pt is serialized as `"Arial,Regular,11.0"`
+- The standard Arial font in 11pt is serialized as `"Arial,Regular,11.0"`
 - The Sans Serif font in 14pt bold gives `"SansSerif,Bold,14.0"`
