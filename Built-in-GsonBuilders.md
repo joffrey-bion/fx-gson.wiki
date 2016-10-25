@@ -36,7 +36,7 @@ If you use a different implementation for your observable collections of a parti
 
     GsonBuilder builder = FxGson.coreBuilder().registerTypeAdapter(ObservableList.class, new MyCollectionTypeAdapter());
 
-Note that this will affect all `ObservableList`s. If you only want to override the implementation of the observable collection contained in a particular class `MyClass`, then you need to specify your own `Serializer` or `TypeAdapter` for that class:
+Note that this will affect all `ObservableList`s. If you only want to override the implementation of the observable collection contained in a particular class `MyClass`, then you need to [specify your own `Serializer` or `TypeAdapter`](https://github.com/google/gson/blob/master/UserGuide.md#custom-serialization-and-deserialization) for that class instead of the collection class itself:
 
     GsonBuilder builder = FxGson.coreBuilder().registerTypeAdapter(MyClass.class, new MyClassTypeAdapter());
 
