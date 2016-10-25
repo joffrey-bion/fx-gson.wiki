@@ -23,7 +23,10 @@ You may directly download the JAR from [FX Gson's Bintray Repository](https://bi
       <type>pom</type>
     </dependency>
     
-Note: the artifact is on Bintray JCenter, not in Maven Central, so make sure you point your maven to JCenter by adding the repo to your settings:
+Note: the artifact is in the Bintray JCenter repository, not in Maven Central, so make sure you point your maven to JCenter by adding it to your `settings.xml` using the URL `http://jcenter.bintray.com`.
+
+You can find a complete XML example in the "Set me up!" blue rectangle on the 
+[JCenter home page](https://bintray.com/bintray/jcenter). Here it is, for convenience:
 
     <?xml version="1.0" encoding="UTF-8" ?>
     <settings xsi:schemaLocation='http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd'
