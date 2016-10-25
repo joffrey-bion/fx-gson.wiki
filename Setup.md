@@ -25,8 +25,7 @@ You may directly download the JAR from [FX Gson's Bintray Repository](https://bi
     
 Note: the artifact is in the Bintray JCenter repository, not in Maven Central, so make sure you point your maven to JCenter by adding it to your `settings.xml` using the URL `http://jcenter.bintray.com`.
 
-You can find a complete XML example in the "Set me up!" blue rectangle on the 
-[JCenter home page](https://bintray.com/bintray/jcenter). Here it is, for convenience:
+Here is what it looks like, for convenience:
 
     <?xml version="1.0" encoding="UTF-8" ?>
     <settings xsi:schemaLocation='http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd'
@@ -61,3 +60,6 @@ You can find a complete XML example in the "Set me up!" blue rectangle on the
             <activeProfile>bintray</activeProfile>
         </activeProfiles>
     </settings>
+
+You may probably find a more up-to-date XML example by clicking on the "Set me up!" blue rectangle on the 
+[JCenter home page](https://bintray.com/bintray/jcenter).
