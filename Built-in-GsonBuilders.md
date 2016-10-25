@@ -42,9 +42,12 @@ If you don't care about symmetry or if you're just interested in serialization (
 
 This GsonBuilder is pre-setup with the same factory as the core builder, plus an extra `TypeAdapterFactory` able to handle the following types:
 
-- `javafx.scene.paint.Color`
-- `javafx.scene.text.Font`
+| Class | Serialized with FX Gson | Original serialization |
+|-------|-------------------------|------------------------|
+| `javafx.scene.paint.Color` | '#' + RGBA hexadecimal representation | Complex structure with nested object |
+| `javafx.scene.text.Font` | The string `"Family,Weight,Size"` | StackOverflowException (too deep) |
 
-The `Color` class is serialized as its RGBA hexadecimal representation preceded by #. For instance, `Color.RED` is serialized as `#ff0000ff`.
-
-The `Font` class is serialized as the string `"Family,Weight,Size"`. For instance, the standard Arial font in 12pt is serialized as `"Arial,Regular,11.0"`, and the Sans Serif font in 14pt bold gives `"SansSerif,Bold,14.0"`.
+Examples:
+- `Color.RED` is serialized as `#ff0000ff`
+- The standard Arial font in 12pt is serialized as `"Arial,Regular,11.0"`
+- The Sans Serif font in 14pt bold gives `"SansSerif,Bold,14.0"`
