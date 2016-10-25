@@ -28,4 +28,4 @@ This GsonBuilder is pre-setup with the same factory as the core builder, plus an
 
 The `Color` class is serialized as its RGBA hexadecimal representation preceded by #. For instance, `Color.RED` is serialized as `#ff0000ff`.
 
-The `Font` class is serialized as the string `"Family,Weight,Size"`. For instance, a standard Arial font in 12pt would be serialized as `"SansSerif,Regular,11.0"`.
+The `Font` class is serialized as the string `"Family,Weight,Size"`. For instance, the standard Arial font in 12pt is serialized as `"Arial,Regular,11.0"`, and the Sans Serif font in 14pt bold gives `"SansSerif,Bold,14.0"`.
