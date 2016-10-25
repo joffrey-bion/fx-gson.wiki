@@ -1,5 +1,3 @@
-# Built-in GsonBuilders
-
 There are currently 2 built-in `GsonBuilder`s in FX Gson: the core builder and the full builder.
 
 ## Core builder
