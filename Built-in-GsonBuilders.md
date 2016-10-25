@@ -21,4 +21,11 @@ The deserialization of the values is done by creating a "Simple" property of the
 
 ## Full builder
 
-This GsonBuilder is pre-setup with the same includes the factory of the core builder, plus an extra `TypeAdapterFactory` able to handle the following types:
+This GsonBuilder is pre-setup with the same factory as the core builder, plus an extra `TypeAdapterFactory` able to handle the following types:
+
+- `javafx.scene.paint.Color`
+- `javafx.scene.text.Font`
+
+The `Color` class is serialized as its RGBA hexadecimal representation preceded by #. For instance, `Color.RED` is serialized as `#ff0000ff`.
+
+The `Font` class is serialized as the string `"Family,Weight,Size"`. For instance, a standard Arial font in 12pt would be serialized as `"SansSerif,Regular,11.0"`.
