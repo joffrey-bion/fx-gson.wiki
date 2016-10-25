@@ -1,0 +1,60 @@
+## Manual download
+
+You may directly download the JAR from [FX Gson's Bintray Repository](https://bintray.com/joffrey-bion/maven/fx-gson/_latestVersion).
+
+## Add the dependency to your build
+ 
+### In Gradle
+
+    repositories {
+        jcenter()
+    }
+
+    dependencies {
+        compile 'org.hildan.fxgson:fx-gson:1.2.3'
+    }
+
+### In Maven
+
+    <dependency>
+      <groupId>org.hildan.fxgson</groupId>
+      <artifactId>fx-gson</artifactId>
+      <version>1.2.3</version>
+      <type>pom</type>
+    </dependency>
+    
+Note: the artifact is on Bintray JCenter, not in Maven Central, so make sure you point your maven to JCenter by adding the repo to your settings:
+
+    <?xml version="1.0" encoding="UTF-8" ?>
+    <settings xsi:schemaLocation='http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd'
+              xmlns='http://maven.apache.org/SETTINGS/1.0.0' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+
+        <profiles>
+            <profile>
+                <repositories>
+                    <repository>
+                        <snapshots>
+                            <enabled>false</enabled>
+                        </snapshots>
+                        <id>central</id>
+                        <name>bintray</name>
+                        <url>http://jcenter.bintray.com</url>
+                    </repository>
+                </repositories>
+                <pluginRepositories>
+                    <pluginRepository>
+                        <snapshots>
+                            <enabled>false</enabled>
+                        </snapshots>
+                        <id>central</id>
+                        <name>bintray-plugins</name>
+                        <url>http://jcenter.bintray.com</url>
+                    </pluginRepository>
+                </pluginRepositories>
+                <id>bintray</id>
+            </profile>
+        </profiles>
+        <activeProfiles>
+            <activeProfile>bintray</activeProfile>
+        </activeProfiles>
+    </settings>
