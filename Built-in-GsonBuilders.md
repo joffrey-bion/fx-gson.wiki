@@ -2,7 +2,7 @@ There are currently 2 built-in `GsonBuilder`s in FX Gson: the core builder and t
 
 ## Core builder
 
-This GsonBuilder is pre-setup with a `TypeAdapterFactory` able to handle the following types:
+This GsonBuilder is pre-setup with the `JavaFxPropertyTypeAdapterFactory` able to handle the following types:
 
 - `BooleanProperty`
 - `IntegerProperty`
@@ -40,7 +40,7 @@ If you don't care about symmetry or if you're just interested in serialization (
 
 ## Full builder
 
-This GsonBuilder is pre-setup with the same factory as the core builder, plus an extra `TypeAdapterFactory` able to handle the following types:
+This GsonBuilder is pre-setup with the same factory as the core builder, plus the `JavaFxExtraTypeAdapterFactory` able to handle the following types:
 
 | Class | Serialized with FX Gson | Original serialization |
 |-------|-------------------------|------------------------|
