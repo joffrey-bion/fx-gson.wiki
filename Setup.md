@@ -11,7 +11,7 @@ You may directly download the JAR from [FX Gson's Bintray Repository](https://bi
     }
 
     dependencies {
-        compile 'org.hildan.fxgson:fx-gson:1.2.3'
+        compile 'org.hildan.fxgson:fx-gson:2.0.0'
     }
 
 ### In Maven
@@ -19,7 +19,7 @@ You may directly download the JAR from [FX Gson's Bintray Repository](https://bi
     <dependency>
       <groupId>org.hildan.fxgson</groupId>
       <artifactId>fx-gson</artifactId>
-      <version>1.2.3</version>
+      <version>2.0.0</version>
       <type>pom</type>
     </dependency>
     
