@@ -4,24 +4,30 @@ Sometimes you're not satisfied by the default implementation used for the deseri
 
 If you use a different implementation for your observable collections of a particular type (say, ObservableList), then, in order for FX Gson to use your own implementation, you need to register your own `Serializer` or `TypeAdapter` ([see Gson documentation](https://github.com/google/gson/blob/master/UserGuide.md#custom-serialization-and-deserialization)) to this GsonBuilder:
 
-    GsonBuilder builder = FxGson.coreBuilder().registerTypeAdapter(ObservableList.class, new MyCollectionTypeAdapter());
+```java
+GsonBuilder builder = FxGson.coreBuilder().registerTypeAdapter(ObservableList.class, new MyCollectionTypeAdapter());
+```
 
 Note that this will affect all `ObservableList`s. If you only want to override the implementation of the observable collection contained in a particular class `MyClass`, then you need to specify your own `Serializer` or `TypeAdapter` for that class instead of the collection class itself:
 
-    GsonBuilder builder = FxGson.coreBuilder().registerTypeAdapter(MyClass.class, new MyClassTypeAdapter());
+```java
+GsonBuilder builder = FxGson.coreBuilder().registerTypeAdapter(MyClass.class, new MyClassTypeAdapter());
+```
 
 Where `MyClassTypeAdapter` handles the deserialization of the field of the collection class you want.
 
 ## I don't need all that
 
-More often than not, the built-in stuff is not what you need. Fortunately, `FxGson` is simply a helper class registering a particular `TypeAdapterFactory` on a `GsonBuilder`. 
+Sometimes, the built-in stuff is not what you need. Fortunately, `FxGson` simply registers a particular `TypeAdapterFactory` on a `GsonBuilder`.
 
-If you need more control, you can use directly or even extend the `JavaFxPropertyTypeAdapterFactory` or `JavaFxExtraTypeAdapterFactory` yourself.
+If you need more control, you can manually register the `JavaFxPropertyTypeAdapterFactory` or `JavaFxExtraTypeAdapterFactory` yourself, or create your own factory extending one of those.
 
 Going one step further, you may even restrict your choice to only the `TypeAdapter`s/`InstanceCreator`s you need, by registering them manually on your own `GsonBuilder`:
 
-    GsonBuilder builder = new GsonBuilder();
-    builder.registerTypeAdapter(ObservableList.class, new ObservableListCreator());
-    builder.registerTypeAdapter(StringProperty.class, new StringPropertyTypeAdapter());
+```java
+GsonBuilder builder = new GsonBuilder();
+builder.registerTypeAdapter(ObservableList.class, new ObservableListCreator());
+builder.registerTypeAdapter(StringProperty.class, new StringPropertyTypeAdapter());
+```
 
-You can find FX Gson's `TypeAdapter`s/`InstanceCreator`s in the packages `org.hildan.fxgson.adapters` and `org.hildan.fxgson.creators`.
+You can find FX Gson's `TypeAdapter`s/`InstanceCreator`s in the packages `org.hildan.fxgson.adapters` and `org.hildan.fxgson.creators` respectively.
