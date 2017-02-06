@@ -5,13 +5,15 @@ Sometimes you're not satisfied by the default implementation used for the deseri
 If you use a different implementation for your observable collections of a particular type (say, ObservableList), then, in order for FX Gson to use your own implementation, you need to register your own `Serializer` or `TypeAdapter` ([see Gson documentation](https://github.com/google/gson/blob/master/UserGuide.md#custom-serialization-and-deserialization)) to this GsonBuilder:
 
 ```java
-GsonBuilder builder = FxGson.coreBuilder().registerTypeAdapter(ObservableList.class, new MyCollectionTypeAdapter());
+GsonBuilder builder = FxGson.coreBuilder()
+                            .registerTypeAdapter(ObservableList.class, new MyCollectionTypeAdapter());
 ```
 
 Note that this will affect all `ObservableList`s. If you only want to override the implementation of the observable collection contained in a particular class `MyClass`, then you need to specify your own `Serializer` or `TypeAdapter` for that class instead of the collection class itself:
 
 ```java
-GsonBuilder builder = FxGson.coreBuilder().registerTypeAdapter(MyClass.class, new MyClassTypeAdapter());
+GsonBuilder builder = FxGson.coreBuilder()
+                            .registerTypeAdapter(MyClass.class, new MyClassTypeAdapter());
 ```
 
 Where `MyClassTypeAdapter` handles the deserialization of the field of the collection class you want.
