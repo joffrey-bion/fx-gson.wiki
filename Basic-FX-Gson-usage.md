@@ -48,10 +48,10 @@ Using the `FxGsonBuilder` manually allows a finer control over the created `Gson
 For instance you may avoid `NullPrimitiveException`s by allowing null values for properties of primitive types during deserialization:
 
 ```java
-Gson gson = new FxGsonBuilder().allowNullPrimitives().create();
+Gson gson = new FxGsonBuilder().acceptNullPrimitives().create();
 ```
 
-Using this `Gson`, we can deserialize an `IntegerProperty` called *number* from this JSON: {"number": null}. It will produce an `IntegerProperty` with the default initialization value for `int`, which is 0.
+Using this `Gson`, we can deserialize an `IntegerProperty` called *number* from this JSON: `{"number": null}`. It will produce an `IntegerProperty` with the default initialization value for `int`, which is 0.
 
 ## Adding JavaFX support to an existing GsonBuilder
 
@@ -60,4 +60,11 @@ If you cannot (or don't want to) let FX Gson create your `GsonBuilder`, you may 
 ```java
 GsonBuilder builder = MyLib.getBuilder(); // an existing builder from some external lib
 Gson gson = FxGson.addFxSupport(builder).create();
+```
+
+Note that you may still take advantage of the `FxGsonBuilder` flexibility even with an existing builder, by using the wrapping constructor:
+
+```java
+GsonBuilder builder = MyLib.getBuilder(); // an existing builder from some external lib
+Gson gson = new FxGsonBuilder(builder).acceptNullPrimitives().create();
 ```
