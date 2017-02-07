@@ -1,3 +1,26 @@
+## Using `FxGsonBuilder` for more options
+
+The "basic usage" section is in fact a handful of shorthands to create and configure an `FxGsonBuilder`.
+The core and full builder described there can also be obtained this way:
+
+```java
+Gson fxGson = new FxGsonBuilder().create();
+Gson fxGsonWithExtras = new FxGsonBuilder().withExtras().create();
+
+GsonBuilder coreBuilder = new FxGsonBuilder().builder();
+GsonBuilder fullBuilder = new FxGsonBuilder().withExtras().builder();
+```
+
+Using the `FxGsonBuilder` manually allows a finer control over the created `Gson` or `GsonBuilder`.
+
+For instance you may avoid `NullPrimitiveException`s by allowing null values for properties of primitive types during deserialization:
+
+```java
+Gson gson = new FxGsonBuilder().acceptNullPrimitives().create();
+```
+
+Using this `Gson`, we can deserialize an `IntegerProperty` called *number* from this JSON: `{"number": null}`. It will produce an `IntegerProperty` with the default initialization value for `int`, which is 0.
+
 ## Observable collections implementation override
 
 Sometimes you're not satisfied by the default implementation used for the deserialization of observable collections (`ArrayList`, `HashMap`, `HashSet`).
