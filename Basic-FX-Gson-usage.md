@@ -1,3 +1,5 @@
+You can use FX Gson in multiple ways depending on the degree of customization you need. Here is how.
+
 ## Simple ways matter
 
 The simplest way to use FX Gson is to directly create a `Gson` this way:
