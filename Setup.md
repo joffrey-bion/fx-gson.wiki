@@ -1,10 +1,10 @@
-#### Manually
+## Manual download
  
 You may directly download the JAR from 
 [FX Gson's Bintray Repository](https://bintray.com/joffrey-bion/maven/fx-gson/_latestVersion), although I recommend
 using a build tool such as [Gradle](https://gradle.org/).
  
-#### In Gradle
+## Gradle dependency
 
 ```groovy
 repositories {
@@ -16,7 +16,7 @@ dependencies {
 }
 ```
 
-#### In Maven
+## Maven dependency
 
 I personally recommend using Gradle, but if you must:
 
