@@ -1,28 +1,34 @@
-## Manual download
-
-You may directly download the JAR from [FX Gson's Bintray Repository](https://bintray.com/joffrey-bion/maven/fx-gson/_latestVersion).
-
-## Add the dependency to your build
+#### Manually
  
-### In Gradle
+You may directly download the JAR from 
+[FX Gson's Bintray Repository](https://bintray.com/joffrey-bion/maven/fx-gson/_latestVersion), although I recommend
+using a build tool such as [Gradle](https://gradle.org/).
+ 
+#### In Gradle
 
-    repositories {
-        jcenter()
-    }
+```groovy
+repositories {
+    jcenter()
+}
 
-    dependencies {
-        compile 'org.hildan.fxgson:fx-gson:2.0.0'
-    }
+dependencies {
+    compile 'org.hildan.fxgson:fx-gson:2.0.1'
+}
+```
 
-### In Maven
+#### In Maven
 
+I personally recommend using Gradle, but if you must:
+
+```xml
     <dependency>
       <groupId>org.hildan.fxgson</groupId>
       <artifactId>fx-gson</artifactId>
-      <version>2.0.0</version>
+      <version>2.0.1</version>
       <type>pom</type>
     </dependency>
-    
+```    
+
 Note: the artifact is in the Bintray JCenter repository, not in Maven Central, so make sure you point your maven to JCenter by adding it to your `settings.xml` using the URL `http://jcenter.bintray.com`.
 
 Here is what it looks like, for convenience:
